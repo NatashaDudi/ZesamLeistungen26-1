@@ -1,0 +1,17 @@
+/* Map Coop:Bold → system bold font so font-family:'Coop:Bold' actually renders bold */
+@font-face {
+  font-family: 'Coop:Bold';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica-Bold'),
+       local('Helvetica Neue Bold'), local('Helvetica NeuePS-BoldMT');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Map Coop:Regular → system regular font */
+@font-face {
+  font-family: 'Coop:Regular';
+  src: local('Arial'), local('ArialMT'), local('Helvetica'),
+       local('Helvetica Neue'), local('Helvetica NeuePS-MediumMT');
+  font-weight: 400;
+  font-style: normal;
+}

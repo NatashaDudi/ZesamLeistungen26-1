@@ -1,0 +1,24 @@
+<div class="legend">
+  <span class="legend__title">Legende</span>
+
+  @for (category of categories; track category) {
+    <app-legend-item [category]="category" />
+  }
+
+  <span class="spacer"></span>
+
+  <!-- Ansicht-Button mit Auge-Icon -->
+  <app-icon-text-button label="Ansicht">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path [attr.d]="icons.eyeLid" fill="white" transform="translate(1.436 3.795)" />
+      <path [attr.d]="icons.eyeOutline" fill="#100C08" transform="translate(0 2.203)" />
+    </svg>
+  </app-icon-text-button>
+
+  <!-- Liste / Kategorien -->
+  <app-segmented-control
+    [options]="viewOptions"
+    [value]="view()"
+    (valueChange)="view.set($event)"
+  />
+</div>

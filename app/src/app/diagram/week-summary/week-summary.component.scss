@@ -1,0 +1,27 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 24px;
+  width: 112px;
+  padding: 40px 32px 40px 0;
+  text-align: right;
+  font-size: 12px;
+}
+
+.summary__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.summary__label {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.summary__value {
+  color: var(--color-ink);
+  white-space: nowrap;
+}

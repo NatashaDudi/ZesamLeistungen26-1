@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  background: var(--color-white);
+}
+
+.diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.week {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 0 40px 28px;
+
+  // Schatten unter den Cards (entspricht drop-shadow im Export)
+  filter: drop-shadow(0 10px 16px rgba(82, 82, 82, 0.15));
+}
+
+.week__cards {
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+  align-items: flex-start;
+}

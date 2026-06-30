@@ -1,0 +1,14 @@
+<!-- Scroll-Container: hört auf Scroll, um die Toolbar umzuschalten -->
+<div class="scroll-area" (scroll)="onScroll($event)">
+  <!-- Sticky-Stack: App-Wrapper oben, Toolbar direkt darunter -->
+  <app-wrapper class="sticky-wrapper"></app-wrapper>
+  <app-toolbar class="sticky-toolbar" [compact]="compact()"></app-toolbar>
+
+  <!-- Inhalt: Diagram-Seite -->
+  <main class="content">
+    <app-diagram />
+  </main>
+</div>
+
+<!-- FAB liegt fix über allem -->
+<app-fab></app-fab>

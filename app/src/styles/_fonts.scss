@@ -1,0 +1,21 @@
+// Coop-Schrift aus Schrift/ (kopiert nach public/fonts/coop/)
+// Im Figma-Export referenziert als font-['Coop:Regular'] / font-['Coop:Bold'].
+// Hier zu EINER Familie 'Coop' zusammengefasst, unterschieden über font-weight.
+
+@font-face {
+  font-family: 'Coop';
+  src: url('/fonts/coop/Coop_W_Rg.woff') format('woff'),
+       url('/fonts/coop/Coop_W_Rg.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Coop';
+  src: url('/fonts/coop/Coop_W_Bd.woff') format('woff'),
+       url('/fonts/coop/Coop_W_Bd.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,20 @@
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.legend-item__color {
+  width: 16px;
+  height: 16px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.legend-item__label {
+  font-size: 14px;
+  color: var(--color-ink);
+  white-space: nowrap;
+}

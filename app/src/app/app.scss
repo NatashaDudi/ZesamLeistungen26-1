@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+// Höhe des App-Wrappers (Base Header) – Toolbar klebt direkt darunter.
+$wrapper-height: 48px;
+
+.scroll-area {
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--color-bg);
+}
+
+.sticky-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.sticky-toolbar {
+  position: sticky;
+  top: $wrapper-height;
+  z-index: 2;
+  // sanfter Übergang zwischen gross und kompakt
+  transition: all 0.2s ease;
+}
+
+.content {
+  padding-bottom: 120px; // unten Platz, damit der FAB nichts überdeckt
+}

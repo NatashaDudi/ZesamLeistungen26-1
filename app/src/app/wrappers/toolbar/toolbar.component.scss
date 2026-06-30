@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  background: var(--color-white);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--color-white);
+}
+
+// Grosse Variante: viel Innenabstand, grosser Titel
+.toolbar--expanded {
+  gap: 32px;
+  padding: 32px;
+}
+
+// Kompakte Variante: schlanke 48px-Leiste
+.toolbar--compact {
+  gap: 40px;
+  min-height: 48px;
+  max-height: 48px;
+  padding: 0 32px;
+}
+
+.toolbar__month {
+  margin: 0;
+  color: var(--color-ink);
+  white-space: nowrap;
+
+  &--large {
+    font-size: 28px;
+  }
+
+  &--small {
+    font-size: 16px;
+  }
+}
+
+.spacer {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* ----- Datumsnavigation ----- */
+.date {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-shrink: 0;
+}
+
+.date__kw {
+  font-size: 16px;
+  color: #000;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.date-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 183px;
+  flex-shrink: 0;
+}
+
+.chevron-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.text-input {
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border: 1.5px solid #b5b1ad;
+  border-radius: 4px;
+
+  &__value {
+    flex: 1 0 0;
+    min-width: 0;
+    font-size: 14px;
+    color: var(--color-ink);
+  }
+}
+
+.icon16 {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  &--flip {
+    transform: rotate(180deg);
+  }
+}
+
+/* ----- Ansicht-Steuerung (nur kompakte Variante) ----- */
+.view-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+// Segmented Control & "Ansicht"-Button kommen jetzt aus shared-Komponenten.

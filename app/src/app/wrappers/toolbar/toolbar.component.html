@@ -1,0 +1,63 @@
+<!-- Wiederverwendbare Datumsnavigation (KW + Datums-Input mit Chevrons) -->
+<ng-template #dateNav>
+  <div class="date">
+    <span class="date__kw">KW 18</span>
+    <div class="date-input">
+      <button class="chevron-button" type="button" aria-label="Vorherige Woche">
+        <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.chevronLeft" fill="#100C08" transform="translate(3.667 0)" />
+        </svg>
+      </button>
+
+      <div class="text-input">
+        <span class="text-input__value">06.07.2026</span>
+        <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.calendarBg" fill="white" />
+          <path [attr.d]="icons.calendarFg" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+        </svg>
+      </div>
+
+      <button class="chevron-button" type="button" aria-label="Nächste Woche">
+        <svg class="icon16 icon16--flip" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.chevronLeft" fill="#100C08" transform="translate(3.667 0)" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+@if (compact()) {
+  <!-- ===== Kompakte Variante (kleiner Titel + Ansicht-Steuerung) ===== -->
+  <div class="toolbar toolbar--compact">
+    <p class="toolbar__month toolbar__month--small">Juni / Juli 2026</p>
+
+    <span class="spacer"></span>
+
+    <ng-container [ngTemplateOutlet]="dateNav" />
+
+    <!-- Ansicht-Steuerung (wiederverwendbare shared-Komponenten) -->
+    <div class="view-settings">
+      <app-icon-text-button label="Ansicht">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.eyeLid" fill="white" transform="translate(1.436 3.795)" />
+          <path [attr.d]="icons.eyeOutline" fill="#100C08" transform="translate(0 2.203)" />
+        </svg>
+      </app-icon-text-button>
+
+      <app-segmented-control
+        [options]="viewOptions"
+        [value]="view()"
+        (valueChange)="view.set($event)"
+      />
+    </div>
+  </div>
+} @else {
+  <!-- ===== Grosse Variante ("Title Today") ===== -->
+  <div class="toolbar toolbar--expanded">
+    <p class="toolbar__month toolbar__month--large">Juni/Juli 2026</p>
+
+    <span class="spacer"></span>
+
+    <ng-container [ngTemplateOutlet]="dateNav" />
+  </div>
+}

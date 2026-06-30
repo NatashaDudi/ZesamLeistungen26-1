@@ -1,0 +1,14 @@
+<div class="diagram">
+  <!-- Wochenzeile: 7 Cards + rechte Stunden-Zusammenfassung -->
+  <div class="week">
+    <div class="week__cards">
+      @for (day of week; track day.label) {
+        <app-weekday-card [day]="day" />
+      }
+    </div>
+    <app-week-summary />
+  </div>
+
+  <!-- Legende + Ansicht-Steuerung -->
+  <app-legend />
+</div>

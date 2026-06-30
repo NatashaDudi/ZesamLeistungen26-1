@@ -1,0 +1,28 @@
+.segmented {
+  display: flex;
+  align-items: center;
+  width: 200px;
+  height: 32px;
+  border: 1.5px solid #b5b1ad;
+  border-radius: 8px;
+  background: var(--color-white);
+  overflow: hidden;
+
+  &__item {
+    flex: 1 0 0;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--color-ink);
+    white-space: nowrap;
+
+    &--active {
+      background: var(--color-green);
+      border-radius: 8px;
+      color: #fafafa;
+    }
+  }
+}

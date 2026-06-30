@@ -1,0 +1,23 @@
+<div class="chart">
+  <!-- Kopfzeile: Datum (bold) + Stunden-Delta -->
+  <div class="chart__head">
+    <span class="chart__date">{{ day().date }}</span>
+    <span class="chart__hours" [style.color]="day().hoursColor">{{ day().hours }}</span>
+  </div>
+
+  @if (day().free) {
+    <p class="chart__free">Frei</p>
+  } @else {
+    <div class="bars">
+      @for (bar of day().bars; track $index) {
+        <app-bar
+          [category]="bar.category"
+          [height]="bar.height === 'fill' ? 0 : bar.height"
+          [fill]="bar.height === 'fill'"
+          [roundTop]="$first"
+          [roundBottom]="$last"
+        />
+      }
+    </div>
+  }
+</div>

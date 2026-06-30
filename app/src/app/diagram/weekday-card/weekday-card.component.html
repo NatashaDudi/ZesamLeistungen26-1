@@ -1,0 +1,19 @@
+<div class="weekday">
+  <!-- Kopf: Wochentag + optionaler Tag -->
+  <div class="weekday__head">
+    <span class="weekday__label">{{ day().label }}</span>
+    @if (day().tag) {
+      <app-tag [label]="day().tag!" />
+    }
+  </div>
+
+  <!-- Diagramm in einer Card -->
+  <app-card class="weekday__card" [highlighted]="day().today ?? false">
+    <app-bar-chart [day]="day()" />
+  </app-card>
+
+  <!-- Fusszeile (z. B. "7.75 von 8h") -->
+  @if (day().footer) {
+    <p class="weekday__footer">{{ day().footer }}</p>
+  }
+</div>
