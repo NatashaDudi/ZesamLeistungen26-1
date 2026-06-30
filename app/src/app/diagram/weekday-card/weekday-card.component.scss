@@ -5,11 +5,34 @@
 }
 
 .weekday {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
   padding: 12px 4px;
+}
+
+// Hellgrüner "Heute"-Hintergrund: liegt HINTER allem (Card + Texte) als
+// Pseudo-Element an der Spalte, damit es responsiv an der richtigen Stelle
+// bleibt und den Card-Schatten (der auf den Cards liegt) nicht überdeckt.
+// Breite = 4px breiter als die Card (die Card hat ringsum 4px Spalten-Padding,
+// das hier bewusst als Rand fürs Grün genutzt wird). Höhe etwas grösser.
+.weekday--today::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0; // links/rechts bis zur Spaltenkante (= 4px über die Card hinaus)
+  background: var(--color-green-today-bg);
+  border-radius: 8px;
+  z-index: 0;
+}
+
+// Inhalte über den Hintergrund heben
+.weekday__head,
+.weekday__card,
+.weekday__footer {
+  position: relative;
+  z-index: 1;
 }
 
 .weekday__head {
@@ -28,12 +51,16 @@
 
 .weekday__card {
   display: block;
+  // Schatten direkt auf der Card (nicht auf der ganzen Zeile), damit der
+  // grüne "Heute"-Hintergrund keinen Schatten abbekommt.
+  box-shadow: 0 10px 16px rgba(82, 82, 82, 0.15);
+  border-radius: 8px;
 }
 
 .weekday__footer {
   margin: 0;
   padding: 0 16px;
-  text-align: center;
+  text-align: left;
   font-size: 12px;
   color: var(--color-ink);
 }

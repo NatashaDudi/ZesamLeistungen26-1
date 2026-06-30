@@ -1,11 +1,17 @@
+:host {
+  // füllt die Höhe der Cards-Zeile, damit der Inhalt vertikal mittig sitzt
+  align-self: stretch;
+  display: flex;
+}
+
 .summary {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: center; // vertikal mittig zu den Cards
   align-items: flex-end;
   gap: 24px;
   width: 112px;
-  padding: 40px 32px 40px 0;
+  padding-right: 32px;
   text-align: right;
   font-size: 12px;
 }

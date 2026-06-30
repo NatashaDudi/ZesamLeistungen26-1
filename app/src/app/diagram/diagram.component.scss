@@ -11,11 +11,9 @@
 
 .week {
   display: flex;
-  align-items: flex-start;
+  // stretch, damit die Stunden-Spalte rechts vertikal mittig zentrieren kann
+  align-items: stretch;
   padding: 0 0 40px 28px;
-
-  // Schatten unter den Cards (entspricht drop-shadow im Export)
-  filter: drop-shadow(0 10px 16px rgba(82, 82, 82, 0.15));
 }
 
 .week__cards {

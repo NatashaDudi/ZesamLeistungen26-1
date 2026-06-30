@@ -25,6 +25,15 @@ export const CATEGORIES: Record<CategoryKey, CategoryStyle> = {
   admin: { fill: '#f0f5c4', border: '#565f00', label: 'Admin' },
 };
 
+/**
+ * Ab diesem (oder grösserem) Stundendefizit wird die Kopfzeile fett und rot
+ * dargestellt. Negatives Vorzeichen = Defizit.
+ */
+export const DEFICIT_THRESHOLD_HOURS = 1;
+
+/** Akzentfarbe für ein Defizit über der Schwelle. */
+export const DEFICIT_COLOR = '#c82118';
+
 /** Ein einzelnes Balkensegment im gestapelten Diagramm. */
 export interface BarSegment {
   category: CategoryKey;
@@ -38,10 +47,12 @@ export interface WeekdayData {
   label: string;
   /** Datum, z. B. "29.06.". */
   date: string;
-  /** Stunden-Delta, z. B. "-0.25h" / "+0h". */
-  hours: string;
-  /** Optionale Akzentfarbe für das Stunden-Delta (z. B. rot bei Defizit). */
-  hoursColor?: string;
+  /**
+   * Stunden-Delta als Zahl, z. B. -0.25, 0, -4.75.
+   * Quelle der Wahrheit für Anzeige UND Defizit-Logik (Fettung/Rotfärbung).
+   * `null` => keine Stundenangabe (z. B. freie Tage ohne Wert).
+   */
+  hours: number | null;
   /** Optionaler Tag (Pill) am Wochentag, z. B. "Pikett". */
   tag?: string;
   /** Fusszeile unter dem Diagramm, z. B. "7.75 von 8h". */

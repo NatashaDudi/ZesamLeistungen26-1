@@ -1,8 +1,10 @@
 <div class="chart">
-  <!-- Kopfzeile: Datum (bold) + Stunden-Delta -->
-  <div class="chart__head">
+  <!-- Kopfzeile: Datum (bold) + Stunden-Delta. Bei Defizit >= 1h komplett fett + rot. -->
+  <div class="chart__head" [class.chart__head--deficit]="isDeficit()">
     <span class="chart__date">{{ day().date }}</span>
-    <span class="chart__hours" [style.color]="day().hoursColor">{{ day().hours }}</span>
+    <span class="chart__hours" [style.color]="isDeficit() ? deficitColor : null">
+      {{ hoursLabel() }}
+    </span>
   </div>
 
   @if (day().free) {

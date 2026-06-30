@@ -13,12 +13,17 @@
   gap: 8px;
   width: 100%;
   font-size: 14px;
+
+  // Datum ist immer fett; bei Defizit wird die ganze Kopfzeile fett.
+  &--deficit {
+    font-weight: 700;
+  }
 }
 
 .chart__date {
   flex: 1 0 0;
   min-width: 0;
-  font-weight: 700; // Coop:Bold
+  font-weight: 700; // Coop:Bold (Datum stets fett)
   color: var(--color-ink);
 }
 
@@ -39,8 +44,11 @@
 .bars {
   display: flex;
   flex-direction: column;
+  // Stapel sitzt am Boden; bei 'fill'-Segmenten wachsen sie nach oben.
+  justify-content: flex-end;
   align-items: center;
+  width: 80px;
+  // nimmt die Höhe zwischen Kopf und Boden ein, damit 'fill' funktioniert
   flex: 1 0 0;
   min-height: 0;
-  width: 80px;
 }

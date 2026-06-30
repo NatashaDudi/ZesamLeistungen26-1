@@ -23,7 +23,7 @@ export class DiagramComponent {
     {
       label: 'Montag',
       date: '29.06.',
-      hours: '-0.25h',
+      hours: -0.25,
       footer: '7.75 von 8h',
       bars: [
         { category: 'ops', height: 56 },
@@ -34,7 +34,7 @@ export class DiagramComponent {
     {
       label: 'Dienstag',
       date: '30.06.',
-      hours: '+0h',
+      hours: 0,
       tag: 'Pikett',
       footer: '8 von 8h, Bereitschaft 24h',
       bars: [
@@ -45,8 +45,7 @@ export class DiagramComponent {
     {
       label: 'Mittwoch',
       date: '01.07.',
-      hours: '-4.75h',
-      hoursColor: '#c82118',
+      hours: -4.75,
       footer: '3.25 von 8h',
       bars: [
         { category: 'ops', height: 32 },
@@ -56,7 +55,7 @@ export class DiagramComponent {
     {
       label: 'Donnerstag',
       date: '02.07.',
-      hours: '-2h',
+      hours: -2,
       today: true,
       footer: '6 von 8h',
       bars: [
@@ -68,7 +67,7 @@ export class DiagramComponent {
     {
       label: 'Freitag',
       date: '03.07.',
-      hours: '',
+      hours: null,
       free: true,
       footer: '0h',
       bars: [],
@@ -76,7 +75,7 @@ export class DiagramComponent {
     {
       label: 'Samstag',
       date: '04.07.',
-      hours: '',
+      hours: null,
       tag: 'Pikett',
       free: true,
       footer: 'Bereitschaft 24h',
@@ -85,7 +84,7 @@ export class DiagramComponent {
     {
       label: 'Sonntag',
       date: '05.07.',
-      hours: '',
+      hours: null,
       free: true,
       footer: '0h',
       bars: [],

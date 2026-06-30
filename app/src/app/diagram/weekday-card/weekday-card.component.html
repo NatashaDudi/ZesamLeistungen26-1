@@ -1,4 +1,5 @@
-<div class="weekday">
+<div class="weekday" [class.weekday--today]="day().today">
+
   <!-- Kopf: Wochentag + optionaler Tag -->
   <div class="weekday__head">
     <span class="weekday__label">{{ day().label }}</span>
