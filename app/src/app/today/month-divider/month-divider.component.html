@@ -1,6 +1,6 @@
 <div class="divider">
   <span class="divider__line"></span>
-  <button class="divider__button" type="button">
+  <button class="divider__button" type="button" [disabled]="disabled()" (click)="onClick()">
     <svg class="divider__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path [attr.d]="icons.chevronLeft" fill="#696561" fill-rule="evenodd" clip-rule="evenodd"
             transform="translate(3.667 0)" />

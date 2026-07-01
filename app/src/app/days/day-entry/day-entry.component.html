@@ -1,6 +1,11 @@
 <div class="entry">
-  <!-- Titel des Tages -->
-  <h2 class="entry__title">{{ day().title }}</h2>
+  <!-- Titel des Tages + Status-Tags -->
+  <div class="entry__title-row">
+    <h2 class="entry__title">{{ day().title }}</h2>
+    @for (tag of day().tags; track tag.label) {
+      <app-tag [label]="tag.label" [variant]="tag.kind" />
+    }
+  </div>
 
   @if (lean()) {
     <!-- Schlanke Variante (oberster Tag): Card immer offen, kein Akkordeon -->

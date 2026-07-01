@@ -1,11 +1,10 @@
 /**
  * Datenmodell für die Tages-Liste (Endless Scroll).
  *
- * Jeder Tag hat einen Titel (Datum) und einen "Helper"-Bereich.
- * - Der oberste Tag wird schlank dargestellt (kein Arbeitszeit-Akkordeon,
- *   Inhalt immer offen).
- * - Alle weiteren Tage sind kompakt mit einem Arbeitszeit-Akkordeon
- *   (per Default geschlossen).
+ * Jeder Tag hat einen Titel (Datum), optionale Status-Tags und einen
+ * "Helper"-Bereich.
+ * - Der oberste Tag (heute/gewählter Tag) wird schlank dargestellt.
+ * - Alle weiteren Tage (auch zukünftige) sind kompakt.
  */
 
 /** Eingetragene Arbeitszeit eines Tages. */
@@ -20,13 +19,29 @@ export interface WorkTime {
   target: string;
 }
 
+/** Art eines Status-Tags am Tagestitel (bestimmt Farbe/Stil). */
+export type TagKind = 'pikett' | 'ferien' | 'ferien-abklaerung' | 'frei';
+
+export interface DayTag {
+  label: string;
+  kind: TagKind;
+}
+
 export interface DayEntry {
   /** Anzeigetitel, z. B. "Heute, 02.07.2026", "Gestern, 01.07.2026", "30.06.2026". */
   title: string;
   /** ISO-artiges Datum als eindeutiger Key, z. B. "2026-07-02". */
   key: string;
+  /** Status-Tags neben dem Titel (Pikett, Ferien, Frei …). */
+  tags: DayTag[];
   /** Erfasste Arbeitszeit; null => noch keine ("Startpunkt Arbeitszeit"). */
   workTime: WorkTime | null;
+}
+
+interface Ymd {
+  y: number;
+  m: number;
+  d: number;
 }
 
 /** Beispiel-Arbeitszeiten (deterministisch rotiert für Tage mit Erfassung). */
@@ -36,62 +51,100 @@ const SAMPLE_WORKTIMES: WorkTime[] = [
   { start: '7:50', end: '16:20', actual: '7:30', target: '8.00h' },
 ];
 
+/** Heute / gewählter Tag = Donnerstag 02.07.2026 (wie Diagram-Vorlage). */
+const TODAY: Ymd = { y: 2026, m: 7, d: 2 };
+
 /**
- * Erzeugt Tages-Daten für ~3 Wochen, beginnend beim 02.07.2026.
+ * Vergangene Tage ab heute (02.07.2026) rückwärts, für ~3 Wochen.
  *
  * Deterministisch (kein Date.now()/Math.random), damit die Liste stabil bleibt.
- * Der oberste Tag (heute) hat keine Arbeitszeit ("Startpunkt Arbeitszeit").
- * Ab dem zweiten Tag hat pseudo-zufällig ein Teil der Tage erfasste Zeiten.
+ * - Pikett am Dienstag (30.06.) und am Samstag davor-Muster (analog Diagram):
+ *   hier am jeweiligen Di/Sa der Wochen.
+ * - Eine ganze Woche weiter zurück (ausserhalb der Grafik-Woche) hat Ferien,
+ *   gemischt "angenommen" / "in Abklärung".
+ * - Tage ohne erfasste Zeit (und ohne Ferien) erhalten den Tag "Frei".
  */
 export function generateDays(): DayEntry[] {
-  // Basisdatum 02.07.2026 (wie Vorlage). Danach rückwärts zählen.
-  const base = { y: 2026, m: 7, d: 2 };
   const days: DayEntry[] = [];
   const TOTAL = 21;
 
   for (let i = 0; i < TOTAL; i++) {
-    const date = subtractDays(base, i);
-    const title = dayTitle(date, i);
-    const key = `${date.y}-${pad(date.m)}-${pad(date.d)}`;
-
-    // Heute: noch keine Zeit. Danach: rund 2/3 der Tage mit erfasster Zeit.
-    let workTime: WorkTime | null = null;
-    if (i > 0 && (i * 3 + 1) % 3 !== 0) {
-      workTime = SAMPLE_WORKTIMES[i % SAMPLE_WORKTIMES.length];
-    }
-
-    days.push({ title, key, workTime });
+    days.push(buildDay(subtractDays(TODAY, i), i));
   }
 
   return days;
 }
 
-function dayTitle(date: { y: number; m: number; d: number }, index: number): string {
+/**
+ * Die drei zukünftigen Tage der aktuellen Woche (Fr 03. / Sa 04. / So 05.07.),
+ * absteigend (05., 04., 03.), damit sie über "Heute" eingefügt werden können.
+ * Verhalten wie normale (kompakte) Tage – kein Erster-Tag-Spezialfall.
+ */
+export function futureDays(): DayEntry[] {
+  return [3, 2, 1].map((offset) => buildDay(addDays(TODAY, offset), -offset));
+}
+
+function buildDay(date: Ymd, index: number): DayEntry {
+  const title = dayTitle(date, index);
+  const key = `${date.y}-${pad(date.m)}-${pad(date.d)}`;
+  const weekday = weekdayOf(date);
+  const tags: DayTag[] = [];
+
+  // Ferienwoche: eine ganze Woche vor der aktuellen KW (22.06.–28.06.2026),
+  // gemischt angenommen / in Abklärung.
+  const inFerienWeek = key >= '2026-06-22' && key <= '2026-06-28';
+  if (inFerienWeek) {
+    // erste Wochenhälfte angenommen, zweite in Abklärung
+    tags.push(
+      date.d <= 25
+        ? { label: 'Ferien', kind: 'ferien' }
+        : { label: 'Ferien in Abklärung', kind: 'ferien-abklaerung' },
+    );
+  }
+
+  // Pikett am Dienstag und Samstag (wie in der Diagram-Vorlage).
+  if (weekday === 2 || weekday === 6) {
+    tags.push({ label: 'Pikett', kind: 'pikett' });
+  }
+
+  // Arbeitszeit: heute noch keine; Ferientage keine; sonst ~2/3 erfasst.
+  let workTime: WorkTime | null = null;
+  const isToday = index === 0;
+  if (!isToday && !inFerienWeek && (index * 3 + 1) % 3 !== 0) {
+    workTime = SAMPLE_WORKTIMES[((index % 3) + 3) % 3];
+  }
+
+  // "Frei" = Absenz an vergangenen Tagen ohne erfasste Zeit und ohne Ferien.
+  if (!isToday && index > 0 && !workTime && !inFerienWeek) {
+    tags.push({ label: 'Frei', kind: 'frei' });
+  }
+
+  return { title, key, tags, workTime };
+}
+
+function dayTitle(date: Ymd, index: number): string {
   const dateStr = `${pad(date.d)}.${pad(date.m)}.${date.y}`;
   if (index === 0) return `Heute, ${dateStr}`;
   if (index === 1) return `Gestern, ${dateStr}`;
   return dateStr;
 }
 
-function subtractDays(
-  base: { y: number; m: number; d: number },
-  n: number,
-): { y: number; m: number; d: number } {
-  let { y, m, d } = base;
-  d -= n;
-  while (d < 1) {
-    m -= 1;
-    if (m < 1) {
-      m = 12;
-      y -= 1;
-    }
-    d += daysInMonth(y, m);
-  }
-  return { y, m, d };
+/** Wochentag 0=So … 6=Sa. */
+function weekdayOf(date: Ymd): number {
+  return new Date(date.y, date.m - 1, date.d).getDay();
 }
 
-function daysInMonth(y: number, m: number): number {
-  return new Date(y, m, 0).getDate();
+function subtractDays(base: Ymd, n: number): Ymd {
+  return shift(base, -n);
+}
+
+function addDays(base: Ymd, n: number): Ymd {
+  return shift(base, n);
+}
+
+function shift(base: Ymd, delta: number): Ymd {
+  const dt = new Date(base.y, base.m - 1, base.d + delta);
+  return { y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate() };
 }
 
 function pad(n: number): string {

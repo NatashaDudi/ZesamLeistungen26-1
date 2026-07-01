@@ -11,9 +11,15 @@
   gap: 16px;
 }
 
+.entry__title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 8px;
+}
+
 .entry__title {
   margin: 0;
-  padding: 0 8px;
   font-weight: 700; // Coop:Bold
   font-size: 22px;
   color: var(--color-ink);

@@ -3,6 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { WorktimeHelperComponent } from '../worktime-helper/worktime-helper.component';
 import { AccordionHeaderComponent } from '../../shared/accordion-header/accordion-header.component';
 import { SuggestionListComponent } from '../../today/suggestion-list/suggestion-list.component';
+import { TagComponent } from '../../shared/tag/tag.component';
 import { DayEntry } from '../days.model';
 import { ICON_PATHS } from '../../wrappers/icon-paths';
 
@@ -23,6 +24,7 @@ import { ICON_PATHS } from '../../wrappers/icon-paths';
     WorktimeHelperComponent,
     AccordionHeaderComponent,
     SuggestionListComponent,
+    TagComponent,
   ],
   templateUrl: './day-entry.component.html',
   styleUrl: './day-entry.component.scss',

@@ -1,3 +1,7 @@
+:host {
+  display: inline-flex;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;
@@ -5,6 +9,30 @@
   padding: 0 8px;
   border-radius: 12px;
   font-size: 14px;
-  color: var(--color-white);
   white-space: nowrap;
+}
+
+/* Pikett: violett gefüllt */
+:host(.tag--pikett) .tag {
+  background: #750092;
+  color: var(--color-white);
+}
+
+/* Ferien (angenommen): blau gefüllt */
+:host(.tag--ferien) .tag {
+  background: #2d57ae;
+  color: var(--color-white);
+}
+
+/* Ferien in Abklärung: weiss, gestrichelter blauer Rand */
+:host(.tag--ferien-abklaerung) .tag {
+  background: var(--color-white);
+  color: #2d57ae;
+  border: 1px dashed #2d57ae;
+}
+
+/* Frei (Absenz): hellblau gefüllt, dunkelblaue Schrift */
+:host(.tag--frei) .tag {
+  background: #bacbed;
+  color: #0a1b3d;
 }
