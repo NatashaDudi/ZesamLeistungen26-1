@@ -9,6 +9,10 @@ import Entries from "../imports/Entries";
 import NoEntriesPast from "../imports/NoEntriesPast";
 import HeaderFloating from "../imports/HeaderFloating";
 import Dialog from "../imports/Dialog";
+import LeistungSuchen from "../imports/LeistungSuchen";
+import TodayHelpers from "../imports/TodayHelpers";
+import PastHelpers from "../imports/PastHelpers";
+import Interaktion from "../imports/Interaktion";
 
 const slides = [
   { label: "Header", component: Header },
@@ -20,6 +24,10 @@ const slides = [
   { label: "No Entries Past", component: NoEntriesPast },
   { label: "Header Floating", component: HeaderFloating },
   { label: "Dialog", component: Dialog },
+  { label: "Leistung suchen", component: LeistungSuchen },
+  { label: "Today Helpers", component: TodayHelpers },
+  { label: "Past Helpers", component: PastHelpers },
+  { label: "Interaktion", component: Interaktion },
 ];
 
 export default function App() {
