@@ -13,4 +13,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 export class IconTextButtonComponent {
   readonly label = input.required<string>();
+  /** Eckenradius in px (Design nutzt 8 für die Toolbar, 4 für Today). */
+  readonly radius = input(8);
 }

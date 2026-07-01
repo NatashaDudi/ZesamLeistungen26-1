@@ -1,0 +1,41 @@
+<div class="quick">
+  <!-- Startpunkt-Arbeitszeit-Helper -->
+  <div class="helper">
+    <button class="helper__accordion" type="button">
+      <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+      </svg>
+      <span>Startpunkt Arbeitszeit</span>
+    </button>
+  </div>
+
+  <span class="spacer"></span>
+
+  <!-- Aktions-Buttons -->
+  <div class="actions">
+    @for (action of actions; track action) {
+      <app-icon-text-button [label]="action" [radius]="4">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+        </svg>
+      </app-icon-text-button>
+    }
+
+    <!-- Splitbutton: "Freier Tag" + Dropdown -->
+    <div class="splitbutton">
+      <button class="splitbutton__main" type="button">
+        <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+        </svg>
+        <span>Freier Tag</span>
+      </button>
+      <span class="splitbutton__separator"></span>
+      <button class="splitbutton__toggle" type="button" aria-label="Weitere Optionen">
+        <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.dropdownArrowDown" fill="#100C08" fill-rule="evenodd"
+                clip-rule="evenodd" transform="translate(2.667 5.167)" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { WeekdayCardComponent } from './weekday-card/weekday-card.component';
 import { WeekSummaryComponent } from './week-summary/week-summary.component';
 import { LegendComponent } from './legend/legend.component';
+import { ToolbarComponent } from '../wrappers/toolbar/toolbar.component';
 import { WeekdayData } from './diagram.model';
 
 /**
@@ -13,7 +14,7 @@ import { WeekdayData } from './diagram.model';
  */
 @Component({
   selector: 'app-diagram',
-  imports: [WeekdayCardComponent, WeekSummaryComponent, LegendComponent],
+  imports: [WeekdayCardComponent, WeekSummaryComponent, LegendComponent, ToolbarComponent],
   templateUrl: './diagram.component.html',
   styleUrl: './diagram.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

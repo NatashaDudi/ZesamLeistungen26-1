@@ -1,12 +1,18 @@
 <!-- Scroll-Container: hört auf Scroll, um die Toolbar umzuschalten -->
 <div class="scroll-area" (scroll)="onScroll($event)">
-  <!-- Sticky-Stack: App-Wrapper oben, Toolbar direkt darunter -->
+  <!-- App-Wrapper bleibt immer sticky oben -->
   <app-wrapper class="sticky-wrapper"></app-wrapper>
-  <app-toolbar class="sticky-toolbar" [compact]="compact()"></app-toolbar>
 
-  <!-- Inhalt: Diagram-Seite -->
+  <!-- Kompakte Toolbar: erscheint sticky, sobald man nach der Grafik scrollt -->
+  @if (compact()) {
+    <app-toolbar class="sticky-toolbar" [compact]="true"></app-toolbar>
+  }
+
+  <!-- Inhalt: Diagram-Section (enthält die grosse Titelzeile), darunter die
+       Tages-Liste – alles im selben Scroll -->
   <main class="content">
-    <app-diagram />
+    <app-diagram #diagram></app-diagram>
+    <app-day-list />
   </main>
 </div>
 

@@ -1,0 +1,17 @@
+<div class="day-list">
+  <!-- Trenner "Zukünftige Tage anzeigen" – volle Breite, ohne Seiten-Padding -->
+  <div class="day-list__divider">
+    <app-month-divider label="Zukünftige Tage anzeigen" />
+  </div>
+
+  <div class="day-list__entries">
+    @for (day of days(); track day.key; let first = $first) {
+      <app-day-entry [day]="day" [lean]="first" [suggestedStart]="suggestedStart" />
+    }
+
+    <!-- Sentinel für Endless Scroll -->
+    @if (hasMore()) {
+      <div #sentinel class="day-list__sentinel" aria-hidden="true"></div>
+    }
+  </div>
+</div>

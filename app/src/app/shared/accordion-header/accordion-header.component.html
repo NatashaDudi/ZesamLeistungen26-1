@@ -1,0 +1,13 @@
+<button class="accordion-header" type="button" (click)="toggled.emit()" [attr.aria-expanded]="open()">
+  <svg
+    class="accordion-header__chevron"
+    [class.accordion-header__chevron--open]="open()"
+    viewBox="0 0 16 16"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path [attr.d]="icons.chevronLeft" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd"
+          transform="translate(3.667 0)" />
+  </svg>
+  <span class="accordion-header__label">{{ label() }}</span>
+</button>

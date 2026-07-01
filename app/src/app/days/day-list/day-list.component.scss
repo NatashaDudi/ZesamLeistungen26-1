@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  background: var(--color-white);
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+}
+
+// Trenner spannt über die volle Breite (kein Seiten-Padding)
+.day-list__divider {
+  padding: 16px 0 0;
+}
+
+// Die Tages-Einträge behalten das Seiten-Padding.
+// Der Abstand zwischen Tagen wird pro Eintrag gesetzt (24px oben / 16px unten).
+.day-list__entries {
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px;
+}
+
+.day-list__sentinel {
+  height: 1px;
+}

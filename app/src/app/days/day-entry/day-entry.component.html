@@ -1,0 +1,97 @@
+<div class="entry">
+  <!-- Titel des Tages -->
+  <h2 class="entry__title">{{ day().title }}</h2>
+
+  @if (lean()) {
+    <!-- Schlanke Variante (oberster Tag): Card immer offen, kein Akkordeon -->
+    <div class="card">
+      <div class="quick">
+        <app-worktime-helper [suggestedStart]="suggestedStart()" [withChevron]="false" />
+        <span class="spacer"></span>
+        <div class="actions">
+          @for (action of ['Leistung', 'Pikett', 'Zuschlag']; track action) {
+            <button class="action" type="button">
+              <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+              </svg>
+              <span>{{ action }}</span>
+            </button>
+          }
+
+          <!-- Splitbutton "Freier Tag" + Dropdown -->
+          <div class="splitbutton">
+            <button class="splitbutton__main" type="button">
+              <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+              </svg>
+              <span>Freier Tag</span>
+            </button>
+            <span class="splitbutton__separator"></span>
+            <button class="splitbutton__toggle" type="button" aria-label="Weitere Optionen">
+              <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path [attr.d]="icons.dropdownArrowDown" fill="#100C08" fill-rule="evenodd"
+                      clip-rule="evenodd" transform="translate(2.667 5.167)" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ng-container [ngTemplateOutlet]="cardBody" />
+    </div>
+  } @else {
+    <!-- Tage danach: alles hinter "Stunden und Leistungen"-Akkordeon (default zu) -->
+    <div class="collapsible">
+      <div class="collapsible__header">
+        <app-accordion-header
+          label="Stunden und Leistungen"
+          [open]="open()"
+          (toggled)="toggleOpen()"
+        />
+        <!-- Leistung-Splitbutton rechts -->
+        <div class="splitbutton">
+          <button class="splitbutton__main" type="button">
+            <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+            </svg>
+            <span>Leistung</span>
+          </button>
+          <span class="splitbutton__separator"></span>
+          <button class="splitbutton__toggle" type="button" aria-label="Weitere Optionen">
+            <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path [attr.d]="icons.dropdownArrowDown" fill="#100C08" fill-rule="evenodd"
+                    clip-rule="evenodd" transform="translate(2.667 5.167)" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      @if (open()) {
+        <div class="card">
+          <div class="quick quick--compact">
+            <!-- kein Uhrzeit-Vorschlag an vergangenen Tagen (nur heute) -->
+            <app-worktime-helper [suggestedStart]="''" [withChevron]="true" />
+          </div>
+          <ng-container [ngTemplateOutlet]="cardBody" />
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<!-- Gemeinsamer Card-Inhalt: Separator "Zuletzt" + Vorschläge -->
+<ng-template #cardBody>
+  <div class="separator">
+    <span class="separator__line separator__line--short"></span>
+    <button class="separator__button" type="button">
+      <span>Zuletzt</span>
+      <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path [attr.d]="icons.dropdownArrowDown" fill="#100C08" fill-rule="evenodd"
+              clip-rule="evenodd" transform="translate(2.667 5.167)" />
+      </svg>
+    </button>
+    <span class="separator__line"></span>
+  </div>
+
+  <app-suggestion-list />
+</ng-template>

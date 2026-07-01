@@ -1,0 +1,53 @@
+<div class="suggestions">
+  <!-- Favoriten-Toggle (Stern) -->
+  <button class="toggle" type="button" aria-label="Favoriten">
+    <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path [attr.d]="icons.star" fill="#100C08" />
+    </svg>
+  </button>
+
+  <!-- "Art"-Feld mit grünem Zähler-Badge (7) + Dropdown -->
+  <div class="field field--art">
+    <span class="field__label">Art</span>
+    <span class="badge">7</span>
+    <button class="field__icon" type="button" aria-label="Art wählen">
+      <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path [attr.d]="icons.dropdownArrowDown" fill="#100C08" transform="translate(2.667 5.167)" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- "Teamarco"-Chip + Suche -->
+  <div class="field field--search">
+    <span class="chip">
+      <span class="chip__label">Teamarco</span>
+      <button class="chip__icon" type="button" aria-label="Optionen">
+        <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.dropdownArrowDown" fill="#100C08" transform="translate(2.667 5.167)" />
+        </svg>
+      </button>
+      <span class="chip__separator"></span>
+      <button class="chip__icon" type="button" aria-label="Entfernen">
+        <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path [attr.d]="icons.close" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd"
+                transform="translate(3 3)" />
+        </svg>
+      </button>
+    </span>
+    <button class="field__icon" type="button" aria-label="Leistung suchen">
+      <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path [attr.d]="icons.magnifier" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+      </svg>
+    </button>
+  </div>
+
+  <span class="spacer"></span>
+
+  <!-- Vorschlags-Chips -->
+  @for (s of suggestions; track s.code) {
+    <app-suggestion-chip [suggestion]="s" />
+  }
+
+  <!-- "Mehr laden" -->
+  <button class="more" type="button">Mehr laden</button>
+</div>

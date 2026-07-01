@@ -18,12 +18,14 @@ $wrapper-height: 48px;
   z-index: 3;
 }
 
+// Kompakte Toolbar liegt sticky direkt unter dem Wrapper. Sie wird beim
+// Erreichen der Schwelle eingefügt; der negative margin-bottom verhindert, dass
+// ihre Höhe den darunterliegenden Inhalt nach unten schiebt (kein Sprung).
 .sticky-toolbar {
   position: sticky;
   top: $wrapper-height;
   z-index: 2;
-  // sanfter Übergang zwischen gross und kompakt
-  transition: all 0.2s ease;
+  margin-bottom: -48px; // = Höhe der kompakten Toolbar
 }
 
 .content {

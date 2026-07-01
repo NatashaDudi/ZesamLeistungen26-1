@@ -1,0 +1,57 @@
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  max-width: 192px;
+  padding: 0 16px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+// Chips mit Akzentleiste haben links mehr Innenabstand (border-left frisst Platz)
+.chip--accent {
+  padding-left: 24px;
+}
+
+.chip__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 0 0;
+  min-width: 0;
+  padding-right: 8px;
+  color: var(--color-ink);
+}
+
+.chip__code {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip__title {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip__add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,27 @@
+.tabs {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid #e7e6e5;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 4px 24px 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--color-ink);
+  white-space: nowrap;
+
+  &--active {
+    font-weight: 700; // Coop:Bold
+    color: var(--color-green);
+    // 4px grüne Unterstreichung; überdeckt die 1px-Trennlinie
+    box-shadow: inset 0 -4px 0 var(--color-green);
+  }
+}

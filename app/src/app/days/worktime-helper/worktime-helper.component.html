@@ -1,0 +1,77 @@
+@if (!editing()) {
+  <!-- "Startpunkt Arbeitszeit"-Button (mit Rand = Hinzufügen). Ersetzt im
+       leeren Zustand den Chevron-Header. -->
+  <button class="start-button" type="button" (click)="startEntry()">
+    <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+    </svg>
+    <span>Startpunkt Arbeitszeit</span>
+  </button>
+} @else {
+  <div class="worktime" (focusout)="onFocusOut($event)">
+    <!-- Bei erfasster Zeit + withChevron: Akkordeon-Header "Arbeitszeit" -->
+    @if (withChevron() && hasEntry()) {
+      <app-accordion-header label="Arbeitszeit" [open]="cardOpen()" (toggled)="toggleCard()" />
+    }
+
+    <!-- Zeit-Card (Beginn/Ende/Ist/Soll) -->
+    @if (cardOpen()) {
+      <div class="card">
+        <div class="row">
+          <div class="left">
+            <label class="field">
+              <span class="field__label">Beginn</span>
+              <input
+                #beginInput
+                class="field__input"
+                type="text"
+                [placeholder]="suggestedStart()"
+                [value]="begin()"
+                (input)="onBeginInput($any($event.target).value)"
+                (keydown)="onBeginKeydown($event)"
+              />
+            </label>
+
+            <button class="pause" type="button">
+              <svg class="icon16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+              </svg>
+              <span>Pause</span>
+            </button>
+
+            <label class="field">
+              <span class="field__label">Ende</span>
+              <input
+                class="field__input"
+                type="text"
+                placeholder="HH:MM"
+                [value]="end()"
+                (input)="onEndInput($any($event.target).value)"
+              />
+            </label>
+
+            <!-- Tausch/Hinzufügen-Icon-Button (12px) -->
+            <button class="swap" type="button" aria-label="Hinzufügen">
+              <svg class="icon12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd"
+                      transform="scale(0.75)" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="right">
+            <div class="field">
+              <span class="field__label">Ist-Zeit</span>
+              <div class="field__readout">{{ actual() || 'HH:MM' }}</div>
+            </div>
+            <div class="field">
+              <span class="field__label">Soll-Zeit</span>
+              <!-- Soll-Zeit linksbündig, ohne Rahmen -->
+              <div class="field__readout field__readout--plain">{{ target() }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

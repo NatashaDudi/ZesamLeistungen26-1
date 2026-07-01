@@ -1,0 +1,16 @@
+<div
+  class="chip"
+  [style.background]="suggestion().background"
+  [style.border-left]="suggestion().accent ? '8px solid ' + suggestion().accent : null"
+  [class.chip--accent]="!!suggestion().accent"
+>
+  <div class="chip__text">
+    <span class="chip__code">{{ suggestion().code }}</span>
+    <span class="chip__title">{{ suggestion().title }}</span>
+  </div>
+  <button class="chip__add" type="button" aria-label="Hinzufügen">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path [attr.d]="icons.plus" fill="#100C08" fill-rule="evenodd" clip-rule="evenodd" />
+    </svg>
+  </button>
+</div>
